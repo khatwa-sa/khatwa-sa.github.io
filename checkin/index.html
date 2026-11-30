@@ -11,7 +11,7 @@
    IDEA the ticket-stub you get at the gate: steps, your share, a reward to show the barista
    PICTURE the lit tile strip: one tile per few steps, filling as the count runs up
    COLOUR deep pitch green #113f39, lime #d3e679, cream card #f4f3ec (deck colours)
-   TYPE Inter 800 numbers + Inter; Noto Sans Arabic in Arabic
+   TYPE Readex Pro for Arabic and Latin
    LAYOUT one phone column, max 460px, centred on green on wider screens */
 :root{--g:#113f39;--g2:#1b4f47;--g3:#2a695e;--lime:#d3e679;--cream:#f4f3ec;--ink:#12302b;--mut:#4a5e58;--line:#e1e3d8}
 *{box-sizing:border-box;min-width:0}
@@ -21,7 +21,7 @@ body{font:16px/1.5 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
 .app{max-width:460px;margin:0 auto;padding:16px 16px 40px;min-height:100%}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;color:var(--cream);padding:6px 2px 14px}
 .brand b{font-size:24px;font-weight:800;letter-spacing:-.01em}
-.brand b span{font-family:"Noto Sans Arabic";color:var(--lime)}
+.brand b span{color:var(--lime)}
 .brand div{font-size:13px;color:#b8cfc4}
 .lang{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #5d8a7d;background:transparent;color:var(--cream);font:inherit;font-weight:700;cursor:pointer}
 .lang:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
@@ -161,7 +161,7 @@ function results(){
   </section>
   <section class="card">
     <h2>${t("cardTitle")}</h2>
-    <div class="stub"><div style="font-size:30px;font-weight:800;color:var(--lime)">${num(SAMPLE.steps)} ${t("stepsWord")}</div><div>${t("metro")}</div><div style="margin-top:6px;font-family:'Noto Sans Arabic'"><b>خطوتك تفرق</b> · Every step counts</div></div>
+    <div class="stub"><div style="font-size:30px;font-weight:800;color:var(--lime)">${num(SAMPLE.steps)} ${t("stepsWord")}</div><div>${t("metro")}</div><div style="margin-top:6px;"><b>خطوتك تفرق</b> · Every step counts</div></div>
     <button class="btn out" id="copy" type="button" style="margin-top:12px">${t("shareBtn")}</button>
   </section>
   <button class="btn" id="reset" type="button" style="background:transparent;color:#b8cfc4;font-weight:500;font-size:14px">${t("again")}</button>`;
