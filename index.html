@@ -461,7 +461,7 @@ nTile:["The tile","البلاطة"],tileK:["The tile","البلاطة"],tileH:["
 tileP:["Our 3D-printed prototype: a textured top that presses down under each step, a hollow base for the energy mechanism, and a walkway screen that shows the crowd's total. Give it a step.","النموذج الأولي المطبوع ثلاثي الأبعاد: سطح بنقشة ينضغط مع كل خطوة، وقاعدة مجوّفة لآلية توليد الطاقة، وشاشة ممشى تعرض مجموع خطوات الجمهور. جرّب تخطي عليها."],
 tileNote:["Measurements come from our prototype design files.","المقاسات من ملفات تصميم النموذج الأولي."],
 vStep:["Step on it","اخطُ عليها"],vLoad:["Loading the 3D model…","جارٍ تحميل المجسّم…"],vFail:["The 3D model couldn't load on this device.","ما قدرنا نحمّل المجسّم على هالجهاز."],
-vDrag:["Drag to turn it · click the tile to step","اسحب لتدويرها · اضغط على البلاطة"],vTouch:["Tap the tile to take a step","اضغط على البلاطة وخذ خطوة"],
+vDrag:["Drag to turn it · click the tile to step","اسحب لتدويرها · اضغط على البلاطة"],vTouch:["Swipe sideways to turn it · tap the tile to step","اسحب يمين ويسار لتدويرها · اضغط على البلاطة"],
 scrSteps:["steps tonight","خطوة الليلة"],scrScan:["Scan to check in","امسح وسجّل حضورك"]
 });
 L.parts=[
@@ -535,7 +535,7 @@ async function start3d(){
   if(started3d)return;started3d=true;
   try{
     await loadScript("https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js");
-    await Promise.all([loadScript("https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/STLLoader.js"),loadScript("https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js")]);
+    await Promise.all([loadScript("https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/STLLoader.js"),loadScript("https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"),loadScript("https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js")]);
     await init3d();
   }catch(err){$("vload").textContent=p(D.vFail[0],D.vFail[1]);console.error(err)}
 }
@@ -548,15 +548,16 @@ async function init3d(){
   const ctl=new T.OrbitControls(cam,cv);ctl.target.set(80,20,62);cam.position.set(-190,-680,380);
   ctl.enableZoom=false;ctl.enablePan=false;ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.minPolarAngle=.35;ctl.maxPolarAngle=1.35;
   ctl.autoRotate=!reduce;ctl.autoRotateSpeed=1.1;
-  const coarse=matchMedia("(pointer: coarse)").matches;if(coarse)ctl.enableRotate=false;
+  cv.style.touchAction="pan-y";ctl.addEventListener("start",()=>{ctl.autoRotate=false;clearTimeout(ctl._t)});ctl.addEventListener("end",()=>{clearTimeout(ctl._t);ctl._t=setTimeout(()=>{ctl.autoRotate=!reduce},3500)});
   sc.add(new T.HemisphereLight(0xffffff,0x0c2f2a,.75));
   const d1=new T.DirectionalLight(0xffffff,.95);d1.position.set(-250,-350,550);sc.add(d1);
   const d2=new T.DirectionalLight(0xd3e679,.35);d2.position.set(350,250,200);sc.add(d2);
   const gc=document.createElement("canvas");gc.width=gc.height=256;const gx=gc.getContext("2d"),gg=gx.createRadialGradient(128,128,0,128,128,128);gg.addColorStop(0,"rgba(5,25,22,.75)");gg.addColorStop(.6,"rgba(5,25,22,.35)");gg.addColorStop(1,"rgba(5,25,22,0)");gx.fillStyle=gg;gx.fillRect(0,0,256,256);const gnd=new T.Mesh(new T.PlaneGeometry(560,400),new T.MeshBasicMaterial({map:new T.CanvasTexture(gc),transparent:true,depthWrite:false}));gnd.position.set(85,30,-.5);sc.add(gnd);
   const dark=()=>new T.MeshStandardMaterial({color:0x4b4e57,roughness:.72,metalness:.08,emissive:0xd3e679,emissiveIntensity:0});
-  const green=new T.MeshStandardMaterial({color:0x4fae6d,roughness:.55,metalness:.02,emissive:0xd3e679,emissiveIntensity:0});
+  const green=new T.MeshStandardMaterial({color:0x4fae6d,roughness:.55,metalness:.02,emissive:0xd3e679,emissiveIntensity:0,flatShading:true});
   const ld=new T.STLLoader();
-  const [gB,gT,gDB,gP]=await Promise.all(["khatwa_tile_base","khatwa_tile_top","khatwa_display_base","khatwa_display_panel"].map(n=>ld.loadAsync("models/"+n+".stl")));
+  const gl=new T.GLTFLoader();
+  const [gB,gT,gDB,gP]=await Promise.all([ld.loadAsync("models/khatwa_tile_base.stl"),gl.loadAsync("models/khatwa_tile_top.glb").then(g=>{let m=null;g.scene.traverse(o=>{if(o.isMesh&&!m)m=o});return m.geometry}),ld.loadAsync("models/khatwa_display_base.stl"),ld.loadAsync("models/khatwa_display_panel.stl")]);
   const mBase=new T.Mesh(gB,dark()),mTop=new T.Mesh(gT,green);mTop.position.z=14;
   const tile=new T.Group();tile.add(mBase,mTop);sc.add(tile);
   const disp=new T.Group();disp.position.set(185,70,0);disp.rotation.z=-.12;
