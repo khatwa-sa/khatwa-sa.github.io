@@ -221,7 +221,7 @@ html[dir=rtl] .part:hover,html[dir=rtl] .part.on{transform:translateX(-4px)}
 .tl.in .run{transform:scaleX(1)}
 /* responsive */
 @media(max-width:1060px){.links{display:none}.burger{display:grid}.nav .cta{display:none}
- .menu{display:grid;position:fixed;inset:72px 0 auto 0;background:var(--g);padding:8px max(5vw,16px) 24px;gap:4px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s var(--ease),visibility 0s .3s;box-shadow:0 30px 40px -20px rgba(0,0,0,.5)}
+ .menu{display:grid;position:absolute;top:100%;left:0;right:0;background:var(--g);padding:8px max(5vw,16px) 24px;gap:4px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s var(--ease),visibility 0s .3s;box-shadow:0 30px 40px -20px rgba(0,0,0,.5)}
  .nav.open .menu{opacity:1;transform:none;visibility:visible;transition:opacity .3s,transform .3s var(--ease)}
  .menu a{color:var(--cream);text-decoration:none;font-size:20px;font-weight:500;padding:12px 4px;border-bottom:1px solid rgba(244,243,236,.1)}
  .menu .btn{margin-top:14px;font-size:17px;border-bottom:0}
