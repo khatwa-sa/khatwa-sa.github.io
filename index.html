@@ -333,6 +333,14 @@ html[dir=rtl] .part:hover,html[dir=rtl] .part.on{transform:translateX(-4px)}
   </div>
 </section>
 
+<section class="band">
+  <div class="w">
+    <p class="kick rv" data-t="rmK"></p>
+    <h2 class="rv" data-t="rmH"></h2>
+    <div class="tl rv" id="tl"></div>
+  </div>
+</section>
+
 <section id="faq" class="band sand">
   <div class="w split" style="align-items:start">
     <div><p class="kick rv" data-t="fqK"></p><h2 class="rv" data-t="fqH"></h2></div>
@@ -429,9 +437,9 @@ partners:[
  ["Transport","النقل","Campaigns with metro channels that give fans one more reason to leave the car at home.","حملات مع قنوات المترو تعطي المشجع سبب زيادة يخلي السيارة بالبيت.","walk"]],
 tl:[["Dec 2026 – Mar 2027","ديسمبر ٢٠٢٦ – مارس ٢٠٢٧","Discover","استكشاف","Sponsor interviews, tile quote, walkway owner.","مقابلات الرعاة، عرض سعر البلاط، مالك الممشى."],
  ["Apr – Aug 2027","أبريل – أغسطس ٢٠٢٧","Sign","التعاقد","Site review, permits, first sponsor contract.","مراجعة الموقع، التصاريح، أول عقد رعاية."],
- ["Sep – Nov 2027","سبتمبر – نوفمبر ٢٠٢٧","Soft pilot","تشغيل تجريبي","Three stadium events to test flow and check-in.","ثلاث فعاليات بالملعب لاختبار الحركة والتسجيل."],
- ["Dec 2027 – Jan 2028","ديسمبر ٢٠٢٧ – يناير ٢٠٢٨","Asian Cup","كأس آسيا","Five match days at King Fahd, subject to AFC approval.","خمسة أيام مباريات في استاد الملك فهد، بعد موافقة الاتحاد الآسيوي."],
- ["2028 onward","من ٢٠٢٨","Scale","التوسع","More Riyadh venues on the metro, then any crowd.","ملاعب أكثر بالرياض على خط المترو، ثم أي تجمّع."]],
+ ["Sep – Nov 2027","سبتمبر – نوفمبر ٢٠٢٧","Pilot","التجربة","Three Al Nassr home matches at Al-Awwal Park, on the Red Line.","ثلاث مباريات للنصر على أرضه في الأول بارك، على الخط الأحمر."],
+ ["Dec 2027 – Jan 2028","ديسمبر ٢٠٢٧ – يناير ٢٠٢٨","Asian Cup launch","الإطلاق في كأس آسيا","Five match days at King Fahd Sports City, starting with the opening match.","خمسة أيام مباريات في مدينة الملك فهد الرياضية، أولها مباراة الافتتاح."],
+ ["Feb 2028","فبراير ٢٠٢٨","Decision point","نقطة القرار","We scale only if the results meet our targets.","نتوسّع فقط إذا حققت النتائج أهدافنا."]],
 team:[["MA|م ب","Mohammed Albishri","محمد البشري","Operations & finance","العمليات والمالية","Crowd flow on the walkway and the financial model.","حركة الجماهير على الممشى والنموذج المالي."],
  ["IA|إ ش","Ibrahim Alshayea","إبراهيم الشايع","Technology","التقنية","The QR check-in, the sponsor report and, later, the app.","تسجيل الـ QR، تقرير الراعي، ولاحقاً التطبيق."],
  ["MG|م غ","Mohammed Algharbi","محمد الغربي","Hardware","الأجهزة","Tile installation, load and heat safety, and the screens.","تركيب البلاط، سلامة الأحمال والحرارة، والشاشات."],
@@ -503,6 +511,7 @@ function render(){
   $("spList").innerHTML=L.spList.map((s,i)=>`<li class="rv" style="--d:${i*.06}s">${p(s[0],s[1])}</li>`).join("");
   $("why").innerHTML=L.why.map((s,i)=>{const v=parseFloat(s[0]);return `<div class="card rv" style="--d:${i*.08}s"><div class="stat cnt" data-n="${v}" data-dec="${s[0].includes(".")?1:0}" data-suf="%">${p(s[0],s[1])}</div><p>${p(s[2],s[3])}</p></div>`}).join("");
   $("partnerCards").innerHTML=L.partners.map((s,i)=>`<div class="card rv" style="--d:${i*.08}s"><div class="ico">${ICON[s[4]]}</div><h3>${p(s[0],s[1])}</h3><p>${p(s[2],s[3])}</p></div>`).join("");
+  $("tl").innerHTML='<span class="run"></span>'+L.tl.map(s=>`<div><div class="dot"></div><div class="when">${p(s[0],s[1])}</div><h3>${p(s[2],s[3])}</h3><p class="mut" style="margin:6px 0 0">${p(s[4],s[5])}</p></div>`).join("");
   $("faqList").innerHTML=L.faq.map((s,i)=>`<details ${i===0?"open":""}><summary>${p(s[0],s[1])}</summary><div class="ans"><div><p>${p(s[2],s[3])}</p></div></div></details>`).join("");
   const sel=$("fType"),cur=sel.selectedIndex;sel.innerHTML=L.types.map(s=>`<option>${p(s[0],s[1])}</option>`).join("");sel.selectedIndex=cur>0?cur:0;
   document.querySelectorAll(".kpi .cnt").forEach(b=>b.textContent=nf(+b.dataset.n));
