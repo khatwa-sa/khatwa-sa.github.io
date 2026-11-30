@@ -58,6 +58,11 @@ html[dir=rtl] .btn .ar{transform:scaleX(-1)}html[dir=rtl] .btn:hover .ar{transfo
 .btn.gh:hover{background:rgba(244,243,236,.08);border-color:var(--lime)}
 .btn.dk{background:var(--g);color:var(--lime)}
 .btn.dk:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(17,63,57,.6)}
+/* pitch bar */
+.pbar{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:8px max(5vw,16px);background:var(--lime);color:var(--g);font-weight:600;font-size:16px;text-decoration:none;text-align:center;transition:background .2s}
+.pbar:hover{background:#e0ef94}.pbar .ar{transition:transform .25s var(--ease)}.pbar:hover .ar{transform:translateX(4px)}
+html[dir=rtl] .pbar .ar{transform:scaleX(-1)}html[dir=rtl] .pbar:hover .ar{transform:scaleX(-1) translateX(4px)}
+.btn.big{min-height:58px;padding:0 30px;font-size:17px}
 /* nav */
 .nav{position:sticky;top:0;z-index:50;background:rgba(17,63,57,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--cream);padding:0 max(5vw,16px);transition:box-shadow .3s}
 .nav.sc{box-shadow:0 8px 30px -12px rgba(0,0,0,.45)}
@@ -234,6 +239,7 @@ html[dir=rtl] .part:hover,html[dir=rtl] .part.on{transform:translateX(-4px)}
 </head>
 <body>
 
+<a class="pbar" href="pitch/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-t="pbar"></span><svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <nav class="nav" id="nav" aria-label="Main">
   <div class="w">
     <a class="logo" href="#top"><img src="assets/khatwa_logo.svg" width="38" height="38" alt="">Khatwa <span>خطوة</span></a>
@@ -251,7 +257,7 @@ html[dir=rtl] .part:hover,html[dir=rtl] .part.on{transform:translateX(-4px)}
       <h1 class="h1" id="h1"></h1>
       <p class="ar-tag">خطوتك تفرق</p>
       <p class="lead" data-t="heroP"></p>
-      <div class="ctas"><a class="btn pri" href="#sponsors"><span data-t="heroC1"></span><svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn gh" href="checkin/" data-t="heroC2"></a><a class="btn gh" href="pitch/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-t="heroPitch"></span></a></div>
+      <div class="ctas"><a class="btn pri big" href="pitch/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-t="heroPitch"></span><svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn gh" href="#sponsors" data-t="heroC1"></a><a class="btn gh" href="checkin/" data-t="heroC2"></a></div>
       <div class="facts"><span><b data-t="f1a"></b> · <span data-t="f1b" style="border:0;padding:0;background:none"></span></span><span><b data-t="f2a"></b> · <span data-t="f2b" style="border:0;padding:0;background:none"></span></span><span><b data-t="f3a"></b> · <span data-t="f3b" style="border:0;padding:0;background:none"></span></span></div>
     </div>
     <div class="stage" id="stage">
@@ -470,7 +476,7 @@ hudSteps:["Steps on the lane tonight","خطوات المسار الليلة"],hu
 mq:[["No app","One scan","A free coffee","Skip the parking","Every step counts","Team race"],["بدون تطبيق","مسحة وحدة","قهوة مجاناً","ارتح من المواقف","خطوتك تفرق","سباق الجماهير"]]
 });
 Object.assign(D,{
-nPitch:["Pitch deck","العرض التقديمي"],heroPitch:["View our pitch deck","شاهد العرض التقديمي"],
+nPitch:["Pitch deck","العرض التقديمي"],pbar:["View the Khatwa pitch deck","شاهد العرض التقديمي لخطوة"],heroPitch:["View our pitch deck","شاهد العرض التقديمي"],
 nTile:["The tile","البلاطة"],tileK:["The tile","البلاطة"],tileH:["Meet our prototype tile","تعرّف على بلاطتنا التجريبية"],
 tileP:["A textured top that presses down under each step, a base that turns the motion into energy, and a walkway screen that shows the crowd's total. Give it a step. On match day we use 8 kinetic tiles rented from our supplier.","سطح بنقشة ينضغط مع كل خطوة، وقاعدة تحوّل الحركة إلى طاقة، وشاشة ممشى تعرض مجموع خطوات الجمهور. جرّب تخطي عليها. في يوم المباراة نستخدم ٨ بلاطات طاقة نستأجرها من المورّد."],
 vStep:["Step on it","اخطُ عليها"],vLoad:["Loading the 3D model…","جارٍ تحميل المجسّم…"],vFail:["The 3D model couldn't load on this device.","ما قدرنا نحمّل المجسّم على هالجهاز."],
