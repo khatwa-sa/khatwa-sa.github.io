@@ -37,7 +37,7 @@ h2{font-size:18px;font-weight:800}
 .tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:18px 0 10px}
 .tile{aspect-ratio:3/4;border-radius:6px;background:#dfe3d3;border:1px solid #cfd5c0;transition:background .35s,box-shadow .35s}
 .tile.on{background:var(--lime);border-color:#b9d055;box-shadow:0 0 14px rgba(211,230,121,.8)}
-.share{font-size:36px;font-weight:800;color:var(--g);margin:8px 0 2px;white-space:nowrap}
+.share{font-size:clamp(28px,8vw,36px);font-weight:800;color:var(--g);margin:8px 0 2px;line-height:1.2}
 .row{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;margin-top:14px}
 .bar{height:10px;border-radius:5px;background:var(--line);margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:5px;transition:width .8s}
@@ -85,28 +85,28 @@ h2{font-size:18px;font-weight:800}
 <script>
 {
 const T={
-en:{place:"King Fahd Sports City walkway",presented:"Tonight's lane is presented by",sample:"Prototype · sample match data. Live steps will come from the tile lane on match day.",
+en:{place:"King Fahd Sports City walkway",presented:"Tonight's rewards by",sample:"Prototype · sample match data. Live steps will come from the tile lane on match day.",
 welcome:"Welcome to the walk",welcomeSub:"You scanned the walkway screen. No app, no sign-up: just pick your side.",whichSide:"Which side are you on?",home:"Home fans",away:"Away fans",checkin:"Check in",
-howTitle:"How it works",how1:"Walk the tile side lane on your way to the stadium.",how2:"Check in here to see your steps and your share of the energy.",how3:"Show your reward at a Faz Zone Café counter.",
-youTook:"You took",stepsOn:"steps on the Khatwa lane",tileNote:"Each tile you step on turns your footsteps into electricity.",
-shareTitle:"Your share of tonight's lane energy",shareSub:"steps on the lane tonight were yours",laneTotal:"Lane total so far",stepsWord:"steps",energy:"Energy made",energyNote:"About {p} phone charges, at roughly 3 J per step.",
-race:"Team race",raceSub:"Which fans made more energy on the way in?",you:"you",
+howTitle:"How it works",how1:"Walk the tile side lane on your way to the stadium.",how2:"Check in here to see the crowd's steps and your part in them.",how3:"Show your reward at a Faz Zone Café counter.",
+youTook:"You're one of",stepsOn:"fans on the Khatwa lane tonight",tileNote:"Each tile you step on turns your footsteps into electricity.",
+shareTitle:"Your part tonight",shareSub:"fans checked in on the lane tonight",oneOf:"1 of {n} fans",laneTotal:"Lane total so far",stepsWord:"steps",energy:"Energy made",energyNote:"About {p} phone charges, at roughly 3 J per step.",
+race:"Team race",raceSub:"Which fans checked in more on the way in?",you:"you",
 rewardTitle:"Your reward is ready",rewardSub:"Choose one, then show the code at the counter.",coffee:"Coffee",coffeeSub:"Any hot or iced",dessert:"Dessert",dessertSub:"Today's pick",claim:"Get my code",
 left:"{n} of 150 rewards left tonight",showStaff:"Show this to the barista",validFor:"Valid for",redeemed:"Staff: mark as redeemed",done:"Redeemed. Enjoy the match!",
-noTiles:"Skipped the tiles? You still get the same reward.",shareBtn:"Copy my share card",shareText:"I took {s} steps on the Khatwa lane at King Fahd Sports City tonight and helped power the walkway. Every step counts · خطوتك تفرق",copied:"Copied. Paste it anywhere.",copyFail:"Couldn't copy. Long-press the text instead.",
+noTiles:"Skipped the tiles? You still get the same reward.",shareBtn:"Copy my share card",shareText:"I was one of {n} fans on the Khatwa lane at King Fahd Sports City tonight. Every step counts · خطوتك تفرق",copied:"Copied. Paste it anywhere.",copyFail:"Couldn't copy. Long-press the text instead.",
 branches:"Faz Zone Café branches near the stadium: 3",again:"Start over (demo)",cardTitle:"Match night card",metro:"Came by metro? You skipped the parking."},
-ar:{place:"ممشى مدينة الملك فهد الرياضية",presented:"مسار الليلة برعاية",sample:"نموذج أولي · بيانات مباراة تجريبية. الخطوات الحقيقية تأتي من مسار البلاط يوم المباراة.",
+ar:{place:"ممشى مدينة الملك فهد الرياضية",presented:"مكافآت الليلة من",sample:"نموذج أولي · بيانات مباراة تجريبية. الخطوات الحقيقية تأتي من مسار البلاط يوم المباراة.",
 welcome:"أهلاً في الممشى",welcomeSub:"مسحت الرمز من شاشة الممشى. بدون تطبيق وبدون تسجيل، بس اختر فريقك.",whichSide:"أنت مع مين؟",home:"جماهير الأرض",away:"الجماهير الضيفة",checkin:"سجّل حضورك",
-howTitle:"كيف تشتغل",how1:"امشِ على مسار البلاط الجانبي وأنت رايح للملعب.",how2:"سجّل حضورك هنا وشوف خطواتك ونصيبك من الطاقة.",how3:"اعرض مكافأتك عند كاونتر فاز زون كافيه.",
-youTook:"مشيت",stepsOn:"خطوة على مسار خطوة",tileNote:"كل بلاطة تدوس عليها تحوّل خطوتك إلى كهرباء.",
-shareTitle:"نصيبك من طاقة المسار الليلة",shareSub:"من خطوات المسار الليلة كانت لك",laneTotal:"إجمالي المسار حتى الآن",stepsWord:"خطوة",energy:"الطاقة المولّدة",energyNote:"تقريباً {p} شحنات جوال، بمعدل ٣ جول تقريباً لكل خطوة.",
-race:"سباق الجماهير",raceSub:"أي جمهور ولّد طاقة أكثر في الطريق؟",you:"أنت",
+howTitle:"كيف تشتغل",how1:"امشِ على مسار البلاط الجانبي وأنت رايح للملعب.",how2:"سجّل هنا وشوف خطوات الجمهور ونصيبك منها.",how3:"اعرض مكافأتك عند كاونتر فاز زون كافيه.",
+youTook:"أنت واحد من",stepsOn:"مشجع على مسار خطوة الليلة",tileNote:"كل بلاطة تدوس عليها تحوّل خطوتك إلى كهرباء.",
+shareTitle:"نصيبك الليلة",shareSub:"مشجع سجّلوا على المسار الليلة",oneOf:"واحد من {n} مشجع",laneTotal:"إجمالي المسار حتى الآن",stepsWord:"خطوة",energy:"الطاقة المولّدة",energyNote:"تقريباً {p} شحنات جوال، بمعدل ٣ جول تقريباً لكل خطوة.",
+race:"سباق الجماهير",raceSub:"أي جمهور سجّل أكثر في الطريق؟",you:"أنت",
 rewardTitle:"مكافأتك جاهزة",rewardSub:"اختر وحدة، وبعدها اعرض الرمز عند الكاونتر.",coffee:"قهوة",coffeeSub:"حارة أو باردة",dessert:"حلى",dessertSub:"اختيار اليوم",claim:"أعطني الرمز",
 left:"باقي {n} من ١٥٠ مكافأة الليلة",showStaff:"اعرض هذا على الباريستا",validFor:"صالح لمدة",redeemed:"للموظف: تم الاستلام",done:"تم الاستلام. استمتع بالمباراة!",
-noTiles:"ما مشيت على البلاط؟ لك نفس المكافأة.",shareBtn:"انسخ بطاقتي",shareText:"مشيت {s} خطوة على مسار خطوة في مدينة الملك فهد الرياضية الليلة وساهمت في إنارة الممشى. خطوتك تفرق · Every step counts",copied:"تم النسخ. الصقها وين ما تبي.",copyFail:"ما قدرت أنسخ. اضغط مطولاً على النص.",
+noTiles:"ما مشيت على البلاط؟ لك نفس المكافأة.",shareBtn:"انسخ بطاقتي",shareText:"كنت واحد من {n} مشجع على مسار خطوة في مدينة الملك فهد الرياضية الليلة. خطوتك تفرق · Every step counts",copied:"تم النسخ. الصقها وين ما تبي.",copyFail:"ما قدرت أنسخ. اضغط مطولاً على النص.",
 branches:"فروع فاز زون كافيه قرب الملعب: ٣",again:"ابدأ من جديد (تجريبي)",cardTitle:"بطاقة ليلة المباراة",metro:"جيت بالمترو؟ ارتحت من المواقف."}
 };
-const SAMPLE={steps:21,lane:40677,home:53,left:112};
+const SAMPLE={checkins:1240,lane:40677,home:53,left:112};
 const S={lang:(navigator.language||"").startsWith("ar")?"ar":"en",side:null,checked:false,reward:null,code:null,until:0,redeemed:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem("khatwa")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("khatwa",JSON.stringify(S))}catch(e){}};
@@ -132,8 +132,7 @@ function welcome(){
 }
 
 function results(){
-  const lit=Math.min(8,Math.max(1,Math.round(SAMPLE.steps/3)));
-  const oneIn=Math.round(SAMPLE.lane/SAMPLE.steps);
+  const lit=8;
   const wh=SAMPLE.lane*3/3600, phones=Math.max(1,Math.round(wh/15));
   const home=SAMPLE.home, away=100-home;
   const mine=S.side==="home"?"home":"away";
@@ -149,7 +148,7 @@ function results(){
   ${rewardBlock()}
   <section class="card">
     <h2>${t("shareTitle")}</h2>
-    <div class="share">${S.lang==="ar"?`١ من ${num(oneIn)}`:`1 in ${num(oneIn)}`}</div>
+    <div class="share">${t("oneOf",{n:num(SAMPLE.checkins)})}</div>
     <div class="mut">${t("shareSub")}</div>
     <div class="row" style="font-weight:500"><span>${t("laneTotal")}</span><b style="white-space:nowrap">${num(SAMPLE.lane)} ${t("stepsWord")}</b></div>
     <div class="row" style="font-weight:500"><span>${t("energy")}</span><b style="white-space:nowrap">${num(Math.round(wh))} Wh</b></div>
@@ -161,7 +160,7 @@ function results(){
   </section>
   <section class="card">
     <h2>${t("cardTitle")}</h2>
-    <div class="stub"><div style="font-size:30px;font-weight:800;color:var(--lime)">${num(SAMPLE.steps)} ${t("stepsWord")}</div><div>${t("metro")}</div><div style="margin-top:6px;"><b>خطوتك تفرق</b> · Every step counts</div></div>
+    <div class="stub"><div style="font-size:30px;font-weight:800;color:var(--lime)">${t("oneOf",{n:num(SAMPLE.checkins)})}</div><div>${t("metro")}</div><div style="margin-top:6px;"><b>خطوتك تفرق</b> · Every step counts</div></div>
     <button class="btn out" id="copy" type="button" style="margin-top:12px">${t("shareBtn")}</button>
   </section>
   <button class="btn" id="reset" type="button" style="background:transparent;color:#b8cfc4;font-weight:500;font-size:14px">${t("again")}</button>`;
@@ -197,10 +196,10 @@ function render(){
 function animate(){
   const el=document.getElementById("count"),tiles=[...document.querySelectorAll(".tile")];
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduce||animate.done){el.textContent=num(SAMPLE.steps);tiles.forEach(x=>x.classList.toggle("on",x.dataset.lit==="true"));return}
-  animate.done=true;let i=0;
-  const step=()=>{i++;el.textContent=num(i);const k=Math.floor(i/3);tiles.forEach((x,j)=>x.classList.toggle("on",x.dataset.lit==="true"&&j<k+1));if(i<SAMPLE.steps)setTimeout(step,55)};
-  step();
+  if(reduce||animate.done){el.textContent=num(SAMPLE.checkins);tiles.forEach(x=>x.classList.toggle("on",x.dataset.lit==="true"));return}
+  animate.done=true;const N=SAMPLE.checkins,t0=performance.now();
+  const step=now=>{const k=Math.min(1,(now-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=num(Math.round(N*e));tiles.forEach((x,j)=>x.classList.toggle("on",j<Math.ceil(e*8)));if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
 }
 
 function tick(){
@@ -218,7 +217,7 @@ view.addEventListener("click",e=>{
   if(b.id==="go"&&S.side){S.checked=true;save();render();window.scrollTo({top:0});return}
   if(b.id==="claim"&&S.reward){const a="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let c="KH-";for(let i=0;i<4;i++)c+=a[Math.floor(Math.random()*a.length)];S.code=c;S.until=Date.now()+20*60000;save();render();return}
   if(b.id==="redeem"){S.redeemed=true;save();render();return}
-  if(b.id==="copy"){const txt=t("shareText",{s:num(SAMPLE.steps)});
+  if(b.id==="copy"){const txt=t("shareText",{n:num(SAMPLE.checkins)});
     try{navigator.clipboard.writeText(txt).then(()=>say(t("copied")),()=>say(t("copyFail")))}catch(err){say(t("copyFail"))}return}
   if(b.id==="reset"){Object.assign(S,{side:null,checked:false,reward:null,code:null,until:0,redeemed:false});animate.done=false;save();render();return}
 });
